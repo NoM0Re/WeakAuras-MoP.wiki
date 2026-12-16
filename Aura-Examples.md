@@ -1,4 +1,4 @@
-## Check out https://wago.io if you need up to date auras for your class or current raid content, this page only serves as a very basic example overview.
+These examples come from older versions of WeakAuras. After importing one, check the spell IDs, talents and load conditions for 5.4.8. For more examples, browse [MoP auras on Wago](https://wago.io/search/imports/wow/all?q=5.4.8).
 
 To import any of these examples:
 * Copy the text below the picture
@@ -7,7 +7,7 @@ To import any of these examples:
 * Paste the text in the box
 * Click "Import" on the resulting tooltip
 
-Feel free to tweak the settings of these auras to see how they change! 
+Feel free to tweak the settings of these auras to see how they change!
 
 ## General Displays
 #### Group Consumables
@@ -34,7 +34,7 @@ dKeNwaqjbPYOqOtHiRIu0RivmlsPBjOAxii)sjHHHOogj1Yuf9mLuMMG4AKcBdb6BKKACKK05ijX8qa5
 ```
 dGdGcaGluPTrIzQsvZwjNMIBtQUm0obQ9k2Tk2VQAuss1Wa53QYJrXqLKYGbmCqDqLcNssshtP6CQKfIqTuvQSyePLtPhQu0tjwgI45kMOufMkPmzKmDQUOufDvjjEgsDDj2OsPdlLnJQ2oq(mjDljX0qPVlvvJtLYFruJgvmEe0jriNvQsDne48sQVjvoKuL8tPQC2Jwe9iurOIwec7JNFqpBROqanneeeebeqcn7TD2WxHLoIfvnVJwnmgXrc9IfJ0yCZ7mrlY4nRhTi64mnvKSxdJrKn6DeQhzDCMMkgIJOJZ0uXieDC0AlW(hydgMNo8YmCqQEfpEK6(45h0ZwLRRDLlLBDkDxSD7qHVclBKgfLXnVtBr2Tgvv0orlEK(nuoNSv5c6gn0nAOUUlfAwOWxHTlcfomr6HzGxT65d0(amCA(hqhNPPIFG(5GheeA)a1VYhykmm4m8L1Q(dyooATfy)d0(admUwC)avh87daYmgsx4hGYmWRwDv5gH5TE2OfWSbmu8igQieDC0AlW(hqkmm4mr4GgvoE2QWQqZEbbT3rR0PCrh(kSDrCRrvfTrlIxdJrqq4XJmfsrq4XLcpVHWiKjcSwpV7UQunTiufBZnVteiU7rqq4XJS5tN0M)bU)PgPmi5bgxlWnDmehPmi55vSmy5y8qCKYbbHhpIB0rQiZRyzWYX4rGxTA0gzGX1cCthJS5RCC0oW4AfpEKjYoxAUKebuaVtdrs8ea
 ```
-####HERBLER
+#### HERBLER
 ![Image](https://i.imgur.com/8sFMa0N.png)
 
 ```
@@ -98,4 +98,3 @@ d0ZBiaGErsVuLuSlvk9AvsMjvvyUIuZMq3wbUPirNMsFJQCzHDQkSxPDt0(fLFccdtjnok6VkXqbrmyr
 ```
 dWtjdaGEOGDbvSnLWmHQAUquMTcNgvFcIOhRsDBvLdt0orP2R0Ujz)Q4NqPggv8BrEofdLuPbRudNuoiuPxtPCmvY5GQSquILcfAXuQwoHhcr1trwgkADqKAIQstvjnzfnDHlsQYvHi5YGRtvBujACOK2mK2UQQpcryAq4ZuPVtQQrcf5zuIrlknEkPtcf1TGsUMO48IQ)IcFtvCtsf3RUw6R0S0SRLSInkQbIYglMzkfG1WlGsRG1WladYinymW9o4)YGNuy)dIHm3GmYpNGIXBk9vkhBuudeD5JJLfS(K5IjE4HNJLNffflezkjv8pzWtQUw6tYvDTuKRbL0eGbIsAcWarjn)WanAukeCxxq01srUguc(bvuY4Td)Gkipkk3AjgV4QdUiHELMEHm4jvjhCEkb)GkkH80NDzC24NClnb7Eu01CnOeMWfJ6SePWVK3ammAWyWw(bLLsk5hy6AzFv6vkSD20WpDHgLmE7WpOcDfak3Ajsx9WhFg6QhgXm2Vyg5L8gGXemHxXJYsjVc(bvuk4FWS0emHxXJsAdzoikz0GXGT8dk9kf2oBA4NUqJstWCxAzsC2ycej(9zRJCKeCPnK(SF5gTHm3C2YZEifUWzlhGioB9Zck4heNDEYJKc4SnHun5k3ZMRoB5zRLsJZoHE2VsHTZMg(PlGtj95ZiBxUW5I5IRhMSI4AXZ1dIIIfclLePqg8KQSzfrPj3ClGayisHm4jvzZ8XPeFw6vkSD20WpDHszbUB2OlZW0XXccNhhNm4D5KbrrXcbIsIuidO2lnsYzxln5OO8B)iYlLfej(DjVbyGHKcklLWqsbLyziVTPpx5E2VG5gurjVbym5OO8B)iYR9gLeGlpPwZ1Gsbyn8cOrjtPlCSGdZs)L9LfhMnAb
 ```
-

@@ -1,13 +1,15 @@
-Welcome to the WeakAuras wiki.
+Welcome to the [WeakAuras MoP](https://github.com/NoM0Re/WeakAuras-MoP) wiki for the original **Mists of Pandaria 5.4.8** client (build 18414).
 
 WeakAuras is a framework that is intended to give you the power to display all sorts of information on your screen in useful and aesthetically pleasing ways. The basic building block of WeakAuras is commonly called an "Aura", not to be confused with the generic term for buffs and debuffs in the game. You have many options regarding what events will trigger your Auras, what your Auras will look like, and what information they will show you. The purpose of this documentation is to explain these options to you, so that you can use the framework to its fullest extent.
 
 ## Installation
-WeakAuras is installed by extracting the WeakAuras package into your `Interface/Addons` folder. The WeakAuras folder contains core functionality, and the WeakAurasOptions folder contains the configuration UI. Make sure they are both enabled.
+1. Download the [MoP release](https://github.com/NoM0Re/WeakAuras-MoP/releases).
+2. Extract the addon folders into `Interface\AddOns`. Check that `Interface\AddOns\WeakAuras\WeakAuras.toc` exists.
+3. Enable **WeakAuras** and **WeakAurasOptions** on the character selection screen. Log in and type `/wa`.
 
-WeakAuras is designed to use LibSharedMedia for many textures and fonts, but it is not permitted for those fonts and textures to be directly distributed with WeakAuras. It is recommended that you install both of the following addons:
-* For bar textures, install and enable [SharedMedia](https://github.com/bkader/SharedMedia)
-* For additional fonts, install and enable [SharedMediaAdditionalFonts](https://drive.google.com/file/d/1xDCpDpStRbXdSBKYOeZHpYBt_dRDqb3g/view?usp=sharing)
+For updates to auras from Wago, see [[WeakAuras Companion]].
+
+WeakAuras uses LibSharedMedia for fonts and textures. Other MoP addons can register additional media for use in your auras.
 
 WeakAuras is distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
 
@@ -22,7 +24,7 @@ First, you must name your new Aura. The name doesn't affect the operation of the
 
 The sidebar will now contain a new button which represents your Aura. It will have a thumbnail of the Aura, the name of the Aura, and under that, a row of small icons. The farthest left icon (a power symbol) indicates whether your Aura is currently loaded or not (more on what that means later) - yellow means loaded, grey means not loaded. The remaining icons are buttons that aid in configuration. From left to right, they are:
 * **Group** (a large arrow pointing the right) - Allows you to choose a parent Group or Dynamic Group for the Aura. More information about Groups and Dynamic Groups can be found in [[Aura Types]].
-* **View** (a green eyeball with a black lid) - Allows you to change the visibility of the Aura during configuration. Auras have three visibility levels during configuration: hidden, shown, and force shown. "Hidden" Auras are indicated by a fully closed eye and are not shown. "Shown" Auras are indicated by a half-open eye, and are shown, but will be automatically hidden if you select another Aura. "Force shown" Auras are indicated by a fully open eye, and will be shown until you deliberately hide them, or close the configuration. Clicking the View button will toggle between "Hidden" and "Force Shown"; "Shown" is automatically applied to the currently selected Aura. 
+* **View** (a green eyeball with a black lid) - Allows you to change the visibility of the Aura during configuration. Auras have three visibility levels during configuration: hidden, shown, and force shown. "Hidden" Auras are indicated by a fully closed eye and are not shown. "Shown" Auras are indicated by a half-open eye, and are shown, but will be automatically hidden if you select another Aura. "Force shown" Auras are indicated by a fully open eye, and will be shown until you deliberately hide them, or close the configuration. Clicking the View button will toggle between "Hidden" and "Force Shown"; "Shown" is automatically applied to the currently selected Aura.
 * **More actions** for example "Delete" and "Rename" are found in a context menu.
 
 ### Options Pane
@@ -41,16 +43,16 @@ The "Trigger" tab controls what auras (buff/debuff), events, statuses, etc. will
 The "Conditions" tab allows you to change the appearance of an Aura based on its trigger states. These Conditions can evaluate global states (e.g., are you in combat) or states specific to one or more of your triggers (e.g., is the spell in Trigger 1 on cooldown or what is the remaining duration of the buff from Trigger 2.) If the condition is met you may update the Aura’s icon, appearance or position, as well as fire a sound or run some custom code. Conditions are evaluated separately from top to bottom and multiple conditions may be active at one time. If two conditions are triggered that set the same property to different values, only the later (lower in the list) change will prevail.
 
 #### Actions
-The "Actions" tab allows you to carry out some actions based on key events for the Aura.    
-**On Show** actions are executed whenever an Aura goes from being inactive to active.    
-**On Hide** actions are executed whenever an Aura goes from being active to inactive.     
-**On Init** actions are executed before any other custom code is run. 
+The "Actions" tab allows you to carry out some actions based on key events for the Aura.
+**On Show** actions are executed whenever an Aura goes from being inactive to active.
+**On Hide** actions are executed whenever an Aura goes from being active to inactive.
+**On Init** actions are executed before any other custom code is run.
 
 Examples of Actions provided are:
 * Playing a sound
 * Sending a chat message
 * Highlighting a frame
-* Running custom Lua code (the only option available On Init).     
+* Running custom Lua code (the only option available On Init).
 See [[Custom Actions]] for more info.
 
 #### Animations
@@ -72,14 +74,14 @@ A few caveats regarding animations:
 * Some Aura types cannot Zoom (Scale), and most cannot Rotate. This is essentially a limitation of the WoW client in general. More information about the animation capabilities of each Aura type can be found in [[Aura Types]].
 
 #### Load
-The "Load" tab controls at what times your Aura will even be considered for triggering. For most intents and purposes, an Aura that is not loaded does not exist to WeakAuras. It will never be shown or even considered for triggers. By default, an Aura will **loaded at all times**. Enabling any of the options in the "Load" tab will restrict when the Aura is loaded. There are too many load options to mention them all, but the most important ones are:
+The "Load" tab controls at what times your Aura will even be considered for triggering. For most intents and purposes, an Aura that is not loaded does not exist to WeakAuras. It will never be shown or even considered for triggers. By default, an Aura will **load at all times**. Enabling any of the options in the "Load" tab will restrict when the Aura is loaded. There are too many load options to mention them all, but the most important ones are:
 * **In Combat** - Enable this to indicate that your Aura should only be loaded in combat.
-* **Player Name** - Enable this to indicate that your Aura should only be loaded for one specific character.
+* **Player Name/Realm** limits the aura to specific characters or realms.
 * **Player Class** - Enable this to restrict your Aura to a single class.
-* **Talent Specialization** - Enable this to restrict your Aura to a specific talent tree. This should usually be used in conjunction with the Player Class option, but it doesn't have to be.
-* **Zone** - Enable this to restrict your Aura to a given zone, e.g. "Icecrown Citadel". This is especially useful for Auras triggered by boss-specific debuffs.
-* **Instance Type** - Enable this restrict your Aura to a specific type of instance.
-* **Dungeon Difficulty** - Enable this restrict your Aura to either normal or heroic difficulty.
+* **Class and Specialization** lets you select individual specializations, such as Protection Paladin.
+* **Zone Name** limits the aura to a zone such as Siege of Orgrimmar.
+* **Encounter ID(s)** limits the aura to particular boss fights. Hover over the option for the list of raid bosses. For example, enter `1602` for Immerseus. Separate multiple IDs with commas.
+* **Instance Size Type** and **Instance Difficulty** filter by group size and difficulty.
 
 Some of the "Load" options can be set in either Single or Multiple mode. For example, if you have "Player Class" set to "Mage" Single mode, then the Aura will only be loaded on your Mage characters. Using Multiple mode will allow you to enable both "Mage" and "Priest", so that the Aura is loaded whenever you're playing a Mage or a Priest, but not any other class.
 
@@ -91,7 +93,7 @@ It is useful to make your "Load" settings for each Aura as specific as possible,
 The "Custom Options" tab allows you to specify your own options for an Aura. This allows authors of complex Auras with lots of code to let users modify the behaviour of those Auras without having to worry about the user editing code. For more information, refer to [[Custom Options]].
 
 #### Information
-The "Information" tab allows you to specify contextual information for your Aura. This tab does not affect the behaviour of your Aura. From here you can change the name of the Aura, provide a URL for where the Aura is hosted (normally on [Wago.io](https://wago.io/search/imports/wow/all?q=3.3.5)), and provide a description of what the Aura does.
+The "Information" tab allows you to specify contextual information for your Aura. This tab does not affect the behaviour of your Aura. From here you can change the name of the Aura, provide a URL for where the Aura is hosted (normally on [Wago.io](https://wago.io/search/imports/wow/all?q=5.4.8)), and provide a description of what the Aura does.
 
 ## Grouping
 WeakAuras provides two special Aura types, Group and Dynamic Group, which can have other Auras as "children". Grouping is a powerful feature of WeakAuras that allows you organize many Auras and set their configurations all at once. More information about the specific capabilities of Groups and Dynamic Groups can be found in [[Aura Types]], but the general mechanics of grouping will be explained here.
@@ -109,9 +111,9 @@ When you select a Group, it will have an extra tab called "Group", which control
 
 ## Nesting
 
-Groups can be nested to allow for some organisation of Auras. You can have multiple Dynamic Groups inside a regular Group, but cannot put Groups or Dynamic Groups inside a Dynamic Group. This basically means that group nesting provides options for organisation but not layout. 
+Groups can be nested to allow for some organisation of Auras. You can have multiple Dynamic Groups inside a regular Group, but cannot put Groups or Dynamic Groups inside a Dynamic Group. This basically means that group nesting provides options for organisation but not layout.
 
-There is no forced limit on how deep nesting goes, nor how many total Auras can be inside a group. So bear in mind that if you nest many large groups (totalling hundreds or even thousands of Auras) then when you select the base group WeakAuras will try to make the config apply to all children in all the different sub-groups. This may mean that changing settings will apply to many more Auras than you intended, but in extreme cases could lead to "Script ran too long" errors. 
+There is no forced limit on how deep nesting goes, nor how many total Auras can be inside a group. So bear in mind that if you nest many large groups (totalling hundreds or even thousands of Auras) then when you select the base group WeakAuras will try to make the config apply to all children in all the different sub-groups. This may mean that changing settings will apply to many more Auras than you intended, but in extreme cases could lead to "Script ran too long" errors.
 
 ## Other Considerations
 * Aura types and triggers were designed to be modular and separate from one another. This means that occasionally, they will share information in unexpected ways. See [[Dynamic Information]] for more information.

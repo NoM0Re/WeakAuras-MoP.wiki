@@ -1,6 +1,6 @@
-"Region" is a general term in the WoW UI for a type of frame that can hold content. On this page, however, "Region" will refer specifically to the base frame of any Aura. For the most part WeakAuras provides settings in its config for changes you might want to make to Aura regions or their child frames, but advanced users can tweak additional settings or change things dynamically through custom code. It should be noted that doing so is moving out of "supported" uses of WeakAuras, so there can be no guarantee that changes made in future development won't affect work you do. 
+"Region" is a general term in the WoW UI for a type of frame that can hold content. On this page, however, "Region" will refer specifically to the base frame of any Aura. For the most part WeakAuras provides settings in its config for changes you might want to make to Aura regions or their child frames, but advanced users can tweak additional settings or change things dynamically through custom code. It should be noted that doing so is moving out of "supported" uses of WeakAuras, so there can be no guarantee that changes made in future development won't affect work you do.
 
-Aura base regions can be accessed from within the Aura with `aura_env.region` (which will return the specific clone region if called from code within a clone) or from outside with `WeakAuras.GetRegion(id, cloneId)`. 
+Aura base regions can be accessed from within the Aura with `aura_env.region` (which will return the specific clone region if called from code within a clone) or from outside with `WeakAuras.GetRegion(id, cloneId)`.
 
 _Note: Editing Aura regions in code can be very useful but should always be viewed as a last resort. Most properties that you might adjust in code can be adjusted via the Conditions tab and that should always be the method used if at all possible._
 
@@ -27,9 +27,9 @@ All used with `aura_env.region:FunctionName()`
 * `SetOffsetAnim(x,y)`
 * `SetDesaturated(bool)`
 * `SetDurationInfo(duration, expirationTime, static, inverse)`
-    * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information#duration-info) for more.
+    * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/NoM0Re/WeakAuras-MoP/wiki/Dynamic-Information#duration-info) for more.
 * `SetGlow(bool)`
-* `SetIcon(iconID|iconPath)`
+* `SetIcon(spellID|iconPath)`
     * Used with Icons and the small Icon in Progress Bars. Overrides the `icon` Dynamic Info. `SetTexture()` for Texture auras.
 * `SetInverse(bool)`
     * Reverses the cooldown/progress direction.
@@ -46,7 +46,7 @@ The functions listed above are all specific to WeakAuras and it's outputs. A ful
 ```LUA
 local region = aura_env.region
 
-region:Color(1,0,0,0.5) 
+region:Color(1,0,0,0.5)
     -- Sets the aura to red and half opacity
 
 region:SetAnchor("BOTTOMLEFT", WeakAuras.GetRegion("Other Aura"), "TOPRIGHT")
@@ -71,7 +71,7 @@ region:SetGlow(true)
 
 region:SetIcon(132089)
     -- Sets the aura's icon to the Rogue's Stealth icon. https://www.wowhead.com/icons can help find icon IDs.
- 
+
 region:SetInverse(true)
    -- Inverts the progress direction
 
@@ -93,7 +93,7 @@ Additional frames can be added to the base Aura in the display tab via the "Sub-
 * `subborder` (border frame)
 * `subbarmodel` (model frame)
 
-If you *really* need to, these may be accessed in code via `aura_env.region.subRegions`. But there are very few good reasons to do this, so ensure that what you want really can't be done with basic Conditions before looking to use code. 
+If you *really* need to, these may be accessed in code via `aura_env.region.subRegions`. But there are very few good reasons to do this, so ensure that what you want really can't be done with basic Conditions before looking to use code.
 The `subRegions` table is an array containing all of the elements listed in the Display tab of an aura. The order of the elements in the array reflects the order in Display tab, but to serve as a quick example of using the subRegions table, you could find a text element like so:
 ```LUA
 for i, subregion in ipairs(aura_env.region.subRegions) do
@@ -105,7 +105,7 @@ end
 
 ### Clones
 
-`aura_env.region` will give the "current" region in a "cloning Aura" when used within the clone's functions (custom text, animations, Actions, etc.) _"Cloning Auras" being those that use `auto-clone` options in their triggers (aura-group/multitrigger, some event triggers etc.) or custom triggers that use the Trigger State Updater to create multiple outputs._ If you ever need to acquire clone regions and `aura_env.region` isn't an option then you can use: 
+`aura_env.region` will give the "current" region in a "cloning Aura" when used within the clone's functions (custom text, animations, Actions, etc.) _"Cloning Auras" being those that use `auto-clone` options in their triggers (aura-group/multitrigger, some event triggers etc.) or custom triggers that use the Trigger State Updater to create multiple outputs._ If you ever need to acquire clone regions and `aura_env.region` isn't an option then you can use:
 ```LUA
 WeakAuras.GetRegion("Aura name/ID", "Aura clone ID")
 ```

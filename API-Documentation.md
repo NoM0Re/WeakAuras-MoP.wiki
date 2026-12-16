@@ -1,61 +1,46 @@
 # API Documentation
 
-This is a documentation of the public-facing API that WeakAuras supports. Functions listed here which do not behave as advertised are worthy of a bug ticket. Since WeakAuras is in fairly rapid development, the API should not be considered frozen. However, we make every reasonable effort to ensure that updates are backwards compatible.
+This page covers two public WeakAuras functions for addon authors using the 5.4.8 backport. For helpers available inside an aura, see [[Useful variables and functions within WeakAuras]].
 
 ## Commonalities
 
-Every API which WeakAuras publishes will, unless otherwise specified, use its first and second return values to give information about the success or failure of the API call.
-
-```lua
-status, msg = WeakAuras.SomeAPI(...)
-```
-`status` is a simple indication of whether or not the API call succeeded. If it is truthy (either a literal `true`, or some other API-specific value), then the API finished sucessfully. If `status` is `nil`, then the API call failed to execute, and `msg` will be a string value with an explanation of the problem. If `status` is `false`, then the API call successfully executed, but there are one or more warnings, which can be read in `msg`.
-
-```lua
-assert(WeakAuras.RegisterDisplay()) -- assertation failed! "Addon must be a string value."
-```
+Check the return values documented for each function. Importing an aura involves a separate confirmation step in the options window.
 
 ## GenerateUniqueID
 
-Generates a unique string of characters. This API is intended for creating a unique identifier for display data.
 ```lua
 data.uid = WeakAuras.GenerateUniqueID()
 ```
 
 ### Parameters
 
-- None
+None.
 
 ### Return Values
 
-GenerateUniqueID returns a representation of an 11 digit random number in base-64. No checking is done to ensure that it actually is random, since there are about 73 quintillion possible values for uid.
+Returns a random 11-character string drawn from the 64-character WeakAuras alphabet. The generator does not check existing IDs for collisions.
 
 ## Import
 
-Prepares aura data to be imported into WeakAuras.
+Opens an import or update for review in WeakAuras. If you are in combat, WeakAuras defers opening the import window until combat ends.
 
 ```lua
-WeakAuras.Import(inData, [target], [callbackFunction])
+WeakAuras.Import(exportString, nil, function(success, id)
+  if success then
+    print("Imported", id)
+  end
+end)
 ```
 
 ### Parameters
 
-- `inData`
-  - Payload to be imported. Must be a table, either raw or compressed and encoded using [LibDeflate](https://github.com/safeteeWoW/LibDeflate). Table must be of the following format:
+`WeakAuras.Import(inData, target, callbackFunc, linkedAuras)`
 
-  ```lua
-  inData = {
-    d = {...}, -- required: primary aura data
-    c = { {...}, {...}, ...} -- optional: array of child aura data
-  }
-  ```
-
-- `target`
-  - Optional; may either be a table which exists in the database already, or a uid which exists in the database already. If `target` points to an aura which already exists, then the payload will be processed as an update for the existing aura. Otherwise, the database will be searched for a possible match.
-
-- `callbackFunction`
-  - Optional; function to be called on completion of import process. Returns the ID of the Aura if import was succesful.
+* `inData` accepts a WeakAuras export string or its decoded table. For a table, preserve the original numeric export format version (`v`), the primary aura (`d`) and any child auras (`c`). The export format version is separate from the aura’s `internalVersion`.
+* `target` is optional. Pass an existing aura table or its UID to update it. When present, the incoming UID must match the target.
+* `callbackFunc` is optional. WeakAuras calls it with `success` and `id` when the import window completes the operation.
+* `linkedAuras` is optional. Leave it unset for a normal import.
 
 ### Return Values
 
-`WeakAuras.Import` returns whether or not it successfully processed the payload and opened a tooltip for the user to begin the installation. If the first return value is not `true`, then the second return value will be a string explaining the problem found.
+Invalid import data can return `nil` and an error message. An invalid update target can return `false` and a message. The normal path can also return `nil` while the user is still reviewing the import. Use the callback to detect completion.

@@ -13,7 +13,7 @@ WeakAuras text fields support a certain level of dynamic replacement. These patt
 function(expirationTime, rawDuration, progress, formattedDuration, name, icon, stacks)
   -- some code
   -- The first two values passed in are the raw values set by the duration info from the trigger(s), and have not been formatted.
-  -- The last 5, on the other hand values are precisely the strings that replace %p, %t, %n, %i, and %s, respectively. 
+  -- The last 5, on the other hand values are precisely the strings that replace %p, %t, %n, %i, and %s, respectively.
   -- Note that they have already been formatted, so trying to manipulate progress (say, by adding 5 to it) may not have the result you expect.
   return "some", "strings", "in", "a", "list", "like", "this"
 end
@@ -42,14 +42,14 @@ These values can also be accessed via the custom text function using the `aura_e
 ```LUA
 function()
     if aura_env.states and aura_env.states[2] then
-    --Just the normal nil checking required, 
+    --Just the normal nil checking required,
     -- as you would always need to when digging into a table's children
         return aura_env.states[2].stacks
     end
 end
 ```
 
-Custom text functions set to update on "Trigger Update" will fire when any trigger's values change. 
+Custom text functions set to update on "Trigger Update" will fire when any trigger's values change.
 
 ***
 

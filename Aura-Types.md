@@ -42,7 +42,7 @@ Progress Textures support **Scale** animations, but cannot be rotated.
 * **Compress**: Enabling this option will cause the foreground texture to be compressed instead of masked.
 * **Inverse**: Enabling this option will inverse the direction that progress is shown. That is, it will cause the progress to go from empty when an aura is at maximum duration to full when the aura is almost finished.
 * **Alpha**: Controls the overall transparency of the display.
-* **Sticky Duration**: This option is designed to control the behavior of auras that can be //partially// refreshed, such as Chakra. For example, the maximum duration of Chakra is 30 seconds, but using certain spells will increase the duration by 4 second (up to a maximum of 30). If Chakra has, say, 15 seconds left when you refresh it by 4 seconds, WoW will actually tell WeakAuras that the //maximum// duration of the spell changed from 30 seconds to 19 seconds, which would cause the progress of the display to reset to 100%, which is very visually confusing. Enabling this option will make WeakAuras ignore that and keep the maximum duration at 30 seconds.
+* **Set Maximum Progress** sets a fixed upper limit. For example, enter `30` to keep a 30-second scale when a buff refreshes with a shorter duration.
 * [Default Position Options](#default-position-options)
 
 ----
@@ -69,8 +69,8 @@ Progress Bars support **Scale** animations, but cannot be rotated.
 * **Inverse**: Enabling this option will inverse the direction that progress is shown. That is, it will cause the progress to go from empty when an aura is at maximum duration to full when the aura is almost finished.
 * **Bar Alpha**: Controls the overall transparency of the bar, icon, and text.
 * **Font**: The font which is used to display text on the bar. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [SharedMediaAdditionalFonts](http://www.wowace.com/addons/shared-media-additional-fonts/) installed.
-* **Font Size**: The size of the text on the bar. Unfortunately, WoW does not support font sizes larger than 25.
-* **Sticky Duration**: This option is designed to control the behavior of auras that can be //partially// refreshed, such as Chakra. For example, the maximum duration of Chakra is 30 seconds, but using certain spells will increase the duration by 4 second (up to a maximum of 30). If Chakra has, say, 15 seconds left when you refresh it by 4 seconds, WoW will actually tell WeakAuras that the //maximum// duration of the spell changed from 30 seconds to 19 seconds, which would cause the progress of the display to reset to 100%, which is very visually confusing. Enabling this option will make WeakAuras ignore that and keep the maximum duration at 30 seconds.
+* **Font Size** sets the size of the text on the bar.
+* **Set Maximum Progress** sets a fixed upper limit. For example, enter `30` to keep a 30-second scale when a buff refreshes with a shorter duration.
 * [Default Position Options](#default-position-options)
 
 ----
@@ -86,7 +86,7 @@ Icons support **Scale** animations, but cannot be rotated.
 * **Cooldown**: Toggles whether the cooldown overlay will be shown.
 * **Inverse**: Enabling this option will inverse the direction that the cooldown overlay is shown. That is, it will cause the progress to go from empty when an aura is at maximum duration to full when the aura is almost finished.
 * **Alpha**: Controls the transparency of the icon.
-* **Automatic Icon**: Toggles whether the icon graphic is automatically generated from the display's trigger. If this option is disabled, it means the display's trigger settings cannot accurately provide a name and icon. See [[Dynamic Information]] for more information.
+* **Icon Source** lets you pick an icon or take it from a trigger. See [[Dynamic Information]] for details.
 * **Display Icon**: Allows you to choose the display's icon graphic. Only available when "Automatic Icon" is not enabled.
 * **Stack Count Position**: The position of the display's stack count text.
 * **Color**: The color of the stack count text.
@@ -116,7 +116,7 @@ Texts cannot be scaled or rotated.
 * [Default Position Options](#default-position-options)
 
 ----
-<!-- 
+<!--
 ## Timer
 
 The Timer type shows the remaining time of its trigger. Some triggers do not provide remaining time, in which case the timer will read "Inf". See [[Dynamic Information]] for more information.
@@ -165,7 +165,7 @@ The Dynamic Group type differs from the normal Group type because it explicitly 
 ### Display Options
 
 * **Grow**: Controls the direction in which the group's children will be displayed when they become visible. "Left", "Right", "Up", and "Down" all perform as you would expect. "Centered Horizontally" and "Centered Vertically" act like "Right" and "Down", respectively, except the center of the entire group always remains in the same place.
-* **Sort**: Controls how children are sorted within the Group. "None" will preserve the ordering which exists within the options panel. "Ascending" and "Descending" will sort by the progress information of the child, and finally "Hybrid" will allow you to specify one or more children which should be separated from the rest of the children and sorted as their own sub-list. Finally, "custom" allows you to write your own sort function, see [Custom Sort](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#custom-sort)
+* **Sort**: Controls how children are sorted within the Group. "None" will preserve the ordering which exists within the options panel. "Ascending" and "Descending" will sort by the progress information of the child, and finally "Hybrid" will allow you to specify one or more children which should be separated from the rest of the children and sorted as their own sub-list. Finally, "custom" allows you to write your own sort function, see [Custom Sort](https://github.com/NoM0Re/WeakAuras-MoP/wiki/Custom-Dynamic-Group#custom-sort)
 * **Align**: Controls whether the children will be aligned by their center or by an edge. The edges available for alignment are always perpendicular to the direction of growth.
 * **Space**: Controls how far away each successive child is from the child before it.
 * **Stagger**: Allows the Alignment of the group's children to be staggered, creating a stairstep-like appearance.

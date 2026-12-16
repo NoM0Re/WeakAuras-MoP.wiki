@@ -9,7 +9,6 @@
 * [Get WeakAuras to help you track CDs](#get-weakauras-to-help-you-track-cds)
 * [Acquiring the region of a WeakAuras clone](#acquiring-the-region-of-a-weakauras-clone)
 * [GCD Lookup](#gcd-lookup)
-* [Change the colour of the CD "sweep"](#user-content-change-the-colour-of-the-cd-sweep)
 * [Getting Boss Units (e.g on council fights)](#getting-boss-units-eg-on-council-fights)
 * [Getting dynamic info from non-active triggers](#getting-dynamic-info-from-non-active-triggers)
 * [Useful reference info on the Global table](#useful-reference-info-on-the-global-table)
@@ -44,48 +43,36 @@ end
 
 ```LUA
 for unit in WA_IterateGroupMembers() do
-   <block>
+  print(UnitName(unit))
 end
 ```
 
 ## Get a spell's cost
 
-`GetSpellPowerCost(spellid)` returns a table.
+On 5.4.8, `GetSpellInfo` returns the spell cost in position four and the power type in position six. Put this helper in **Actions → On Init**.
 
-Cost is found at:
-`GetSpellPowerCost(spellid)[1].cost`
-An example of how this could be used would be a custom function that you can call by sending the spellID and get the cost returned:
-
-```LUA
+```lua
 aura_env.GetCost = function(spellID, powerType)
-    if not spellID then return end
-    powerType = powerType or UnitPowerType("player")
-    local cost = 0
-    local costTable = GetSpellPowerCost(spellID);
-    for _, costInfo in pairs(costTable) do
-        if costInfo.type == powerType then
-            return costInfo.cost;
-        end
-    end
+  if not spellID then return end
+  local _, _, _, cost, _, kind = GetSpellInfo(spellID)
+  if kind == (powerType or UnitPowerType("player")) then
+    return cost
+  end
 end
 ```
 
-```Lua
-aura_env.GetCost(spellID [, powerType])
-```
-
-
+Call `aura_env.GetCost(spellID)` for the player’s current resource or pass a second argument to select a different power type. A missing spell or mismatched power type returns `nil`.
 
 ## Range checking
 
-WeakAuras has a default trigger `status - Range Check` that allows for range checks to specified units.
+Use the **Range Check** trigger to test the distance to a unit.
 
-For auras based on proximity with group or nameplates you can use the global `Range Check` condition.
+For group proximity, you can also use the global **Range Check** condition.
 
 If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:
 
 ```LUA
-WeakAuras.IsSpellInRange(spellId | spellName, unit)
+WeakAuras.IsSpellInRange(116, "target") -- Frostbolt
 ```
 
 This is very similar to the regular Blizzard function but allows the use of spellIDs or spell names. Returns a single value of nil, 0, or 1 for invalid target, out of range, in range respectively.
@@ -94,7 +81,7 @@ This is very similar to the regular Blizzard function but allows the use of spel
 WeakAuras.GetRange(unit)
 ```
 
-Since there's no way to get precise range info this is as close as it gets. Returns two number values for min and max possible distance from the given unit.
+This returns the estimated minimum and maximum distance in yards. Either bound can be `nil` when the library lacks a suitable measurement.
 
 ```LUA
 WeakAuras.CheckRange(unit, range, operator)
@@ -104,12 +91,11 @@ Allows to check if in or out of a given distance from the target. Give a unit, r
 
 ### General info on range checking without using WeakAuras-specific functions
 
-With precise Unit positions being locked in meaningful content we're limited in the functions we can use to check ranges. The main options are `IsItemInRange()` and `IsSpellInRange()`. Although they seem very similar IsSpellInRange requires a spell **name** and a unit, while IsItemInRange will accept an item name, ID or Link, along with the unit. Also while IsItemInRange returns a simple boolean, IsSpellInRange returns a 1/0/nil for true/false/invalid.
-A simple spell range check would look like:
+Use `IsSpellInRange` with a spell your character knows. This example checks Frostbolt on a mage.
 
 ```LUA
 function()
-    return IsSpellInRange((GetSpellInfo(203782)), "target") == 1
+    return IsSpellInRange((GetSpellInfo(116)), "target") == 1
 end
 ```
 
@@ -117,24 +103,21 @@ While a simple item range check would be:
 
 ```LUA
 function()
-    return IsItemInRange(33278, "target")
+    return IsItemInRange(33278, "target") == 1
 end
 ```
 
 ### Example
 
-Say you want a trigger to check if there are 3 or more nameplates in range:
+To check whether at least three other group members are within 30 yards, use a custom Status trigger set to **Every Frame**. The example checks the group at most once every 0.3 seconds.
 
 ```LUA
 function()
   if not aura_env.last or aura_env.last < GetTime() - 0.3 then
     aura_env.last = GetTime()
     local count = 0
-    for i = 1, 40 do
-      local unit = "nameplate"..i
-      if UnitCanAttack("player", unit)
-      and WeakAuras.CheckRange(unit, 8, "<=")
-      then
+    for unit in WA_IterateGroupMembers() do
+      if not UnitIsUnit("player", unit) and WeakAuras.CheckRange(unit, 30, "<=") then
         count = count + 1
       end
     end
@@ -144,8 +127,6 @@ function()
 end
 ```
 
-[https://wago.io/SimpleRangeChecker](https://wago.io/SimpleRangeChecker) - An example Aura using the above function.
-
 Honourable mentions for range checking go to:
   • `UnitInRange("unit")` which checks a generic distance for group members only (generally, are people close enough to be healed?)
   • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.
@@ -153,14 +134,13 @@ Honourable mentions for range checking go to:
 
 ## Get WeakAuras to help you track CDs
 
-```LUA
-WeakAuras.WatchSpellCooldown(id)
--- Once initialised, will fire "events" for the spell on:
-SPELL_COOLDOWN_READY:id -- Used for the cooldown ready trigger
-SPELL_COOLDOWN_CHANGED:id -- Used for the cooldown progress (spell) trigger
+In **Actions → On Init**, register the spell you want to track.
+
+```lua
+WeakAuras.WatchSpellCooldown(116)
 ```
 
-These events all carry the spellID of the CD that's changing as their first arg.
+Enter `SPELL_COOLDOWN_READY:116` or `SPELL_COOLDOWN_CHANGED:116` in the custom trigger’s event list. The first argument after the event name is the spell ID.
 
 ## Acquiring the region of a WeakAuras clone
 
@@ -176,40 +156,24 @@ If this is being used within a code block that's specific to the clone (i.e. Cus
 
 ## GCD Lookup
 
-Specifically this is for checking against a spell's CD to ensure that it is on CD and not just showing the global.
+Compare the spell’s expiration time with the global cooldown (GCD). On this client WeakAuras uses spell ID `61304` for the GCD.
 
-*NOTE* - For Era and BCC the spellID `29515` must be used to track the GCD. `5019` can be used to track Shoot.
-
-```LUA
-local gcdSTART, gcdDUR = GetSpellCooldown(61304) -- GCD
-local GCD_expirationTime = gcdSTART + gcdDUR
-
-if spell_expirationTime == GCD_expirationTime then
-    --we are NOT on CD
-elseif spell_expirationTime > GCD_expirationTime then
-    --we ARE on CD.
-end
+```lua
+local start, duration = GetSpellCooldown(spellID)
+local gcdStart, gcdDuration = GetSpellCooldown(61304)
+local onCooldown = start and gcdStart and start + duration > gcdStart + gcdDuration
 ```
 
 
 This can also be done with the assistance of a couple of WeakAuras functions. Putting `WeakAuras.WatchGCD()` in an Aura's "On Init" gives access to:
 
 ```LUA
-local start, duration = GetSpellCooldown(spellId)
-if duration > 0 and duration ~= WeakAuras.gcdDuration() then
+local start, duration = GetSpellCooldown(spellID)
+if duration and duration > 0 and duration ~= WeakAuras.gcdDuration() then
     --We ARE on CD
 else
     --We ARE NOT on CD
 end
-```
-
-## Change the colour of the CD "sweep"
-
-Paste the following into `Actions - On Init - Custom` and adjust the 4 values in brackets for the required colour and opacity - (red, green, blue, alpha)
-
-```LUA
-aura_env.region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
-aura_env.region.cooldown:SetSwipeColor(0.17,0,0,0.8)
 ```
 
 ## Getting Boss Units (e.g on council fights)
@@ -223,18 +187,27 @@ local GetBossInfo = function()
     for i = 1,5 do
         local unit = "boss"..i
         if UnitExists(unit) then
-            local GUID = UnitGUID(unit)
-            local NPCID = select(6, strsplit("-", GUID))
-            aura_env.bossUnit[tonumber(NPCID)] = unit
+            local npcID = tonumber(string.sub(UnitGUID(unit) or "", 6, 10), 16)
+            if npcID then
+                aura_env.bossUnit[npcID] = unit
+            end
         end
     end
 end
 local spawnChecker = CreateFrame("Frame")
 spawnChecker:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
 spawnChecker:SetScript("OnEvent", GetBossInfo)
+GetBossInfo()
 ```
 
-This will give you a table of Boss unit IDs accessible via their NPC ID throughout your Aura, e.g. `UnitIsUnit("player", aura_env.bossUnit[123456].."target")`.
+The 5.4.8 client stores the NPC ID in hexadecimal characters 6 through 10 of the GUID. Check that the boss has a unit token before looking up its target.
+
+```lua
+local boss = aura_env.bossUnit[71543] -- Immerseus
+if boss and UnitIsUnit("player", boss .. "target") then
+  print("Immerseus is targeting you")
+end
+```
 
 ## Getting dynamic info from non-active triggers
 
@@ -243,7 +216,7 @@ If you ever need to get dynamic info from a trigger and `aura_env.states` isn't 
 ```LUA
 local states = WeakAuras.GetTriggerStateForTrigger(AuraId, triggernum)
 ```
-This will provide a table containing all the clone states carried by the specified trigger. For a regular non-cloning trigger the single state will have an empty string for its key. 
+This will provide a table containing all the clone states carried by the specified trigger. For a regular non-cloning trigger the single state will have an empty string for its key.
 
 ## Useful reference info on the Global table
 

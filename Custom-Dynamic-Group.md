@@ -60,7 +60,7 @@ The code of compositional sorting relies on a few concepts:
     3. If nil, repeat step 2 with next comparator from variadic list.
     4. If not nil, return result.
 - WeakAuras.SortRegionData(path, valueComparator)
-  - takes as first argument a **path** to retrieve values with from the region data, and as second argument a **comparator** to sort said values with, and returns a **comparator** suitable for use as a custom sort function. This helper helps you abstracts away the tedium of accessing necessary information from the regionData, which is a common pain point with traditional sort functions. 
+  - takes as first argument a **path** to retrieve values with from the region data, and as second argument a **comparator** to sort said values with, and returns a **comparator** suitable for use as a custom sort function. This helper helps you abstracts away the tedium of accessing necessary information from the regionData, which is a common pain point with traditional sort functions.
 - WeakAuras.InvertSort(comparator)
   - takes as argument a single **comparator**, and returns a new comparator which has precisely the opposite behavior. Specifically, the new **comparator** is true exactly when the old one is false, false when it is true, and nil when it is nil.
 - WeakAuras.SortNilFirst
@@ -68,7 +68,7 @@ The code of compositional sorting relies on a few concepts:
 - WeakAuras.SortNilLast
   - Inverted version of WeakAuras.SortNilFirst.
 - WeakAuras.SortGreaterLast
-  - A builtin **comparator** which is effectively the "<" operator. 
+  - A builtin **comparator** which is effectively the "<" operator.
 - WeakAuras.SortGreaterFirst
   - Inverted Version of WeakAuras.SortGreaterLast
 - WeakAuras.SortAscending(path)
@@ -146,7 +146,7 @@ function(newPositions, activeRegions)
     for _, regionData in ipairs(activeRegions) do
         local unit = regionData.region.state and regionData.region.state.unit
         if unit then
-            local frame = C_NamePlate.GetNamePlateForUnit(unit)
+            local frame = WeakAuras.GetUnitFrame(unit)
             if frame then
                 frames[frame] = frames[frame] or {}
                 tinsert(frames[frame], regionData)
@@ -172,7 +172,7 @@ end
 ## Lazy Evaluation
 With WeakAuras 5.3.6 as a measure to improve performance, dynamic groups are now required to declare which parts of state they depend on to function correctly. You will see this as a new input box above a custom grow/sort codebox, labeled "Run On...". Write into this box a comma-separated list of every state key your custom layout consumes.
 
-For example, if you have a custom sort like this: 
+For example, if you have a custom sort like this:
 ```lua
 WeakAuras.SortAscending{"region", "state", "myKey"}
 ```
@@ -180,17 +180,38 @@ then you should add `myKey` to the "Run On..." box in order to guarantee your so
 
 ## Group by Frame
 
-The Group by Frame option use pre-built growers functions to group and anchor regions to frames.
-`Nameplates` to nameplates found from `state.unit`. 
-`Unit Frames` to unit frames found from `state.unit`. 
-`Custom Frames` give you control over which frame each region should be anchored to.
+Use **Unit Frames** to group children by `state.unit`. **Custom Frames** lets you choose the frame for each region. The following example groups casts by the target’s unit frame using `state.destUnit`.
 
 ```lua
 function(frames, activeRegions)
     for _, regionData in ipairs(activeRegions) do
         local unit = regionData.region.state and regionData.region.state.destUnit
         if unit then
-            local frame = C_NamePlate.GetNamePlateForUnit(unit)
+            local frame = WeakAuras.GetUnitFrame(unit)
+            if frame then
+                frames[frame] = frames[frame] or {}
+                tinsert(frames[frame], regionData)
+            end
+        end
+    end
+end
+```
+
+For an Aura trigger, you can pass options to LibGetFrame to skip specific frames. This example ignores three Grid2 headers.
+
+```lua
+function(frames, activeRegions)
+    for _, regionData in ipairs(activeRegions) do
+        local unit = regionData.region.state and regionData.region.state.unit
+        if unit then
+            local frame = WeakAuras.GetUnitFrame(unit, {
+                ignoreFrames = {
+                    "Grid2LayoutHeader2.*", -- target
+                    "Grid2LayoutHeader3.*", -- focus
+                    "Grid2LayoutHeader4.*"  -- tot
+                }
+            })
+
             if frame then
                 frames[frame] = frames[frame] or {}
                 tinsert(frames[frame], regionData)

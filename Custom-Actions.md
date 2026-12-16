@@ -14,4 +14,4 @@ _The above snippet is possible without the use of Custom Code. It is recommended
 
 Each custom action (On Init, On Show, On Hide) does not require a function to be used.
 
-For more information about `aura_env` see [here](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env).
+For more information about `aura_env` see [here](https://github.com/NoM0Re/WeakAuras-MoP/wiki/aura_env).

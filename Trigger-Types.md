@@ -13,19 +13,17 @@ Auras are the most commonly used triggers in WeakAuras. Auras are also known as 
 Auras provide **Duration Info**, **Icon Info**, **Name Info**, and **Stack Info**. However, if the Inverse option is checked, an Aura trigger will not provide any of this information. Additionally, if "Smart Group" is chosen for the Unit option, the trigger will provide **Duration Info** and **Stack Info** but not an icon or name.
 
 #### Trigger Options:
-* **Aura Name**: The name of the buff or debuff. It is possible to specify up to 9 different aura names; the trigger will activate when *any* of the specified names are detected.
+* **Aura Name** matches buffs or debuffs by name. Use **Exact Spell ID(s)** to distinguish spells that share a name.
 * **Unit**: The unit(s) which should be watched for the specified aura. See [UnitId](https://warcraft.wiki.gg/wiki/UnitId).
    - Single unit:  Player, Target, Focus, and Pet
-   - Multiple units:  Party, Raid, Smart Group, Arena, Boss, Multi-Target, and Nameplate
-      - Party looks at each of your party members (`party1 - party5`).
+   - Multiple units include Party, Raid, Smart Group, Arena, Boss and Multi-Target.
+      - Party covers the player and up to four other party members (`party1` through `party4`).
       - Raid looks at each of your raid members (`raid1 - raid40`).
       - Smart Group is a combination of Party and Raid, handling both group types, or `player` only when not grouped.
       - Arena looks at each of your arena enemies (`arena1 - arena5`).
       - Boss looks at each enemy with a boss frame during an encounter (`boss1 - bossN`).
       - Multi-target looks at all known units (includes all of the above).\
         This can rely on combat log events to track information about creatures that do not have unitIDs and can be inaccurate.
-      - Nameplate looks at each nameplate unit (`nameplate1 - nameplate40`).\
-        This can be more efficient that "Multi-target" but applies only to nameplates on your screen.
 * **Group Member Count**: Only available if "Smart Group" is chosen for the Unit option. Such Aura triggers will screen all of the people in your party or raid, count how many people are affected by any of the specified aura names, and then that number will be tested by the comparison you specify in these two fields. For example, if Operator is set to "<" and Count is set to 5, then the trigger will only be active if less than 5 people in your party of raid are affected by any of the specified aura names.
 * **Hide When Not In Group**: Only available if "Smart Group" is chosen for the Unit option. Prevents the trigger from being active when you are not in a party or raid.
 * **Aura Type**: Whether the aura is a buff or a debuff. Unfortunately, WoW makes you specify, and will not search for buffs and debuffs at the same time.
@@ -53,8 +51,8 @@ Action Usable triggers provide **Duration Info**, **Icon Info**, and **Name Info
 
 ### Power
 
-The Power trigger tracks the Power of a unit (not necessarily the player). There are many types of Power: Mana, Rage, Focus, Energy, Happiness, or Runic Power, Stagger, Combo points, Holy Power, etc.
-"Alternate Power", usually used in boss fights with an extra UI element to show it, is on a separate Status Trigger from the Power one. 
+The Power trigger tracks a unit’s resources, including mana, rage, focus, energy, runic power, Holy Power and Chi.
+"Alternate Power", usually used in boss fights with an extra UI element to show it, is on a separate Status Trigger from the Power one.
 
 Power triggers provide **Duration Info**, but not icon, name, or stack info.
 
@@ -85,7 +83,7 @@ The Cooldown Progress (Item) trigger tracks the progress of an item's cooldown.
 Cooldown Progress (Item) triggers provide **Duration Info**, **Icon Info**, and **Name Info**, but not stack info. If the Inverse option is enabled, the duration will always be full.
 
 #### Trigger Options:
-* **Item**: The name of the spell whose cooldown progress should be tracked. It is only possible to specify a spell that is currently in your spellbook. If this option is not enabled, the trigger will *always* be active.
+* **Item** selects the item to track by name or item ID.
 * **Show**: You can select between showing the display "On Cooldown", "Always" or if "Not on Cooldown"
 
 ### Death Knight Rune
@@ -202,6 +200,6 @@ Custom triggers are an advanced feature that is only intended for users who know
 
 ## Multiple Triggers
 
-Each display requires at least one trigger, but it is possible to use multiple triggers for a single display. When there are multiple triggers, there are three ways to determine which of the triggers must be active in order for the display to show. See the [[Display Activation and Deactivation]] page for more details.
+Each display requires at least one trigger, but it is possible to use multiple triggers for a single display. When there are multiple triggers, there are three ways to determine which of the triggers must be active in order for the display to show. See the [[Aura Activation and Deactivation]] page for more details.
 
-To use multiple triggers with your display, click the "Add Trigger" button at the top of the Trigger tab. This will add another trigger to your display. WeakAuras supports up to 10 triggers per display. You can choose which trigger you want to configure using the dropdown list next to the "Add Trigger" button. Triggers other than the Main Trigger can be deleted by pressing the large "Delete Trigger" button.
+To use multiple triggers, open the Trigger tab and click **Add Trigger**. Use **Required for Activation** to choose how the triggers work together.

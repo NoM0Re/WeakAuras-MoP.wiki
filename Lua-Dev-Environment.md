@@ -1,69 +1,54 @@
 # Setting up the environment
 
-## Clone the Repository
+## Clone the repository
 
-Clone the WeakAuras repository anywhere, using your favorite Git Repository app with the URL `https://github.com/WeakAuras/WeakAuras2.git`, or use this command in your favorite CLI: 
-```
-git clone https://github.com/WeakAuras/WeakAuras2.git
-```
-
-*Note: we don't recommend cloning the repository anywhere in the World of Warcraft folder directly. See [below](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Lua-Dev-Environment#create-symlinks) for directions on how to load your dev environment in World of Warcraft.*
-
-## Setup Libraries
-
-WeakAuras source code (with one exception) does not have any external libraries checked directly into the repository. Thus you will need to get these libraries and drop them into `./WeakAuras/Libs/` manually. The simplest way to do this is to download a packaged release (e.g. from one of [these links](https://github.com/WeakAuras/WeakAuras2/releases)), and copy the libraries from there into your repository.
-
-## Create Symlinks
-
-In order to load your working copy of WeakAuras in WoW, you will need to have the addon "installed" just like if you install any addon in WoW. Fortunately this is fairly simple to set up by creating directory symbolic links in Interface/Addons/ which points to each of the addons in this repository. You will need to create 4 such symlinks for WeakAuras for Retail WoW, and 2 for WeakAuras Classic:
-
-- WeakAuras
-- WeakAurasOptions
-- WeakAurasTemplates (Retail only)
-- WeakAurasModelPaths (Retail only)
-
-Windows:
-
-```
-> mklink /d "path\to\World of Warcraft\_retail_\Interface\Addons\WeakAuras" "path\to\repository\WeakAuras"
-symbolic link created for WeakAuras <<===>> path\to\repositoy\WeakAuras
-```
-
-## Create Multiple Worktrees
-
-This step is optional, and is helpful only if you intend on developing for both WeakAuras Retail and WeakAuras Classic. Since we do not ship the same code for these versions of WeakAuras, the setup is slightly different. Happily, git has a feature which was developed for just this kind of scenario, [git-worktree](https://git-scm.com/docs/git-worktree):
+Keep your working copy outside the game folder. Clone [WeakAuras MoP](https://github.com/NoM0Re/WeakAuras-MoP) and check out the branch you want to test.
 
 ```sh
-# in your WeakAuras repository:
-git worktree add ../WeakAuras-classic
+git clone https://github.com/NoM0Re/WeakAuras-MoP.git
+cd WeakAuras-MoP
 ```
 
-This will create a new worktree which is attached to the same repository. You can now set this worktree up for Classic development, while still having your original worktree set up for Retail development. Git operations such as push, pull, add, rm, commit all work exactly as you'd normally expect, with the one exception that `git switch` may sometimes fail if the branch you are switching to is already checked out on a different worktree. `git switch --ignore-other-worktrees` may be used to override this.
+## Libraries
 
-## A proper Editor
+The 5.22.1 backport includes its dependencies in `WeakAuras/Libs` and `WeakAurasOptions/Libs`. Use the versions from your checkout. The addon loads them in the order specified by its `.toc` and XML files.
 
-There are of course several good editors out there for Lua development, but we suggest using [Atom](https://atom.io/) or [Visual Studio Code](http://code.visualstudio.com/) since they have tons of good plugins available for Lua/WoW dev.
+## Create symlinks
 
-### Atom
- - [Language Lua WoW](https://atom.io/packages/language-lua-wow)
- - [Language ToC WoW](https://atom.io/packages/language-toc-wow)
+Exit the game. If you have a packaged copy installed, back up those addon folders and move them outside `Interface\AddOns` before creating links with the same names.
 
-### Visual Studio Code
- - [vscode-lua](https://marketplace.visualstudio.com/items?itemName=trixnz.vscode-lua)
+In the original MoP client, create one directory link per addon under `Interface\AddOns`. Each link points to the matching folder in the repository.
 
-## Installing a Linter
-[Luacheck](https://github.com/luarocks/luacheck), which also serves as a static analyzer, is the Lua Linter to use and WeakAuras comes with a `.luacheckrc` config file that tells it what to look for and it will point out any mistakes you may make.
+| Folder | Purpose |
+| --- | --- |
+| `WeakAuras` | Core addon |
+| `WeakAurasOptions` | Configuration window |
+| `WeakAurasArchive` | Aura history |
+| `WeakAurasTemplates` | Creation templates |
+| `WeakAurasModelPaths` | Model browser data |
+| `WeakAurasStopMotion` | Stop motion support |
+| `APIDocumentation` | Optional 5.4.8 API reference |
 
-You can download a statically linked binary with all deps included from [here](https://github.com/mpeterv/luacheck/releases/download/0.22.1/luacheck.exe) and put it somewhere on your `PATH`.
+On Windows, open **Command Prompt** as administrator. Adjust the two paths, then run the loop directly in the prompt.
 
-### Getting a plugin for your editor
+```cmd
+set "REPO=C:\Projects\WeakAuras-MoP"
+set "ADDONS=D:\Games\WoW 5.4.8\Interface\AddOns"
+for %A in (WeakAuras WeakAurasOptions WeakAurasArchive WeakAurasTemplates WeakAurasModelPaths WeakAurasStopMotion APIDocumentation) do mklink /D "%ADDONS%\%A" "%REPO%\%A"
+```
 
-#### Atom
- - [Base Linter](https://atom.io/packages/linter)
- - Plugins:   
- 	- [Linter Luacheck](https://atom.io/packages/linter-luacheck)
+Verify that `Interface\AddOns\WeakAuras\WeakAuras.toc` opens the file from your checkout. Start the client, enable the addons and open `/wa`. Use `/reload` to pick up edits to existing Lua files. Restart the client after adding new addon folders.
 
-#### Visual Studio Code
- - Base Linter: Not needed.
- - Plugins:
-	 - For Luacheck: Not needed, comes with vscode-lua.
+## Editor and validation
+
+Use an editor set to Lua 5.1 and UTF-8. The target client is the original MoP 5.4.8 build 18414 with interface number `50400`. Check API calls against that client’s FrameXML. MoP Classic uses a different API.
+
+Install [Luacheck](https://github.com/luarocks/luacheck) with LuaRocks if needed. Run the checks from the repository root.
+
+```sh
+luarocks install luacheck
+luacheck . -q
+git diff --check
+```
+
+Luacheck reads `.luacheckrc`. The Lua language server uses `.luarc.json` for editor diagnostics. Test changes in the client before submitting them. See the [contributing guidelines](https://github.com/NoM0Re/WeakAuras-MoP/blob/main/CONTRIBUTING.md) for the project’s scope.

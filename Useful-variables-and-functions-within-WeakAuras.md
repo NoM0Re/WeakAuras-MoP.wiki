@@ -1,14 +1,14 @@
-This page is for built-in features in WeakAuras that were either added specifically to help custom coders or are part of WeakAuras code base normally for the add-on itself. Since these built-in variables and functions to the add-on itself they are subject to change at the developer's discretion. 
+This page is for built-in features in WeakAuras that were either added specifically to help custom coders or are part of WeakAuras code base normally for the add-on itself. Since these built-in variables and functions to the add-on itself they are subject to change at the developer's discretion.
 
 ## Helper Functions
 
-With WoW API 8.0's change to the way auras (buffs / debuffs) can be queried, WeakAuras added some Helper Function that were specifically made to be used by Custom Aura makers to make this a bit easier. Since they were being added a couple of other useful functions were added at the same time.
+WeakAuras makes the following helpers available inside custom code.
 
 #### Buff/debuff querying
 
-`WA_GetUnitAura(unit, spell, filter)`    
-`WA_GetUnitBuff(unit, spell, filter)`    
-`WA_GetUnitDebuff(unit, spell, filter)`
+* `WA_GetUnitAura(unit, spell, filter)`
+* `WA_GetUnitBuff(unit, spell, filter)`
+* `WA_GetUnitDebuff(unit, spell, filter)`
 
 ##### Args
 
@@ -18,9 +18,12 @@ With WoW API 8.0's change to the way auras (buffs / debuffs) can be queried, Wea
 
 ##### Returns
 
-See [this WarcraftWiki link](https://warcraft.wiki.gg/wiki/API_UnitAura) for the vars returned by these functions.
+The helpers return the first match using the original 5.4.8 `UnitAura` order. The icon is the third value, duration and expiration time are the sixth and seventh, and the spell ID is the eleventh. If there is no match, the helpers return no values.
 
-Used to query specific buffs or debuffs on specific units. After 8.0 Blizzard removed querying by spell name from the base functions and provided their own helper function. However that function is awkward to use and fairly slow. The aim with these functions was to maintain the syntax people were used to.
+```lua
+local name, _, icon, stacks, _, duration, expires, caster, _, _, spellID =
+  WA_GetUnitBuff("player", 774) -- Rejuvenation
+```
 
 #### Group Iteration
 
@@ -49,7 +52,7 @@ end
 
 ##### Returns
 
-The function returns the name of the unit with ["Escape Sequence"](https://warcraft.wiki.gg/wiki/UI_escape_sequences)  formatting to colour the text appropriately for their class. 
+The function returns the name of the unit with ["Escape Sequence"](https://warcraft.wiki.gg/wiki/UI_escape_sequences)  formatting to colour the text appropriately for their class.
 
 #### String shortening
 
@@ -62,24 +65,25 @@ The function returns the name of the unit with ["Escape Sequence"](https://warcr
 
 ##### Returns
 
-The function shortens strings, with the advantage over a simple `string.sub` call of not tripping up on "non-standard" characters (ones that take more than one byte). This is especially useful for names in WoW as shortening a name like `Légóólás` would cause issues. 
+The function shortens strings, with the advantage over a simple `string.sub` call of not tripping up on "non-standard" characters (ones that take more than one byte). This is especially useful for names in WoW as shortening a name like `Légóólás` would cause issues.
 
 ***
 
-_The rest of this article covers elements of WeakAuras that were not specifically created for users. Therefore, while they can be very useful and certainly won't be altered without due consideration, their usefulness to custom Aura creators won't necessarily be factored in to any changes made to them._ 
+_The rest of this article covers elements of WeakAuras that were not specifically created for users. Therefore, while they can be very useful and certainly won't be altered without due consideration, their usefulness to custom Aura creators won't necessarily be factored in to any changes made to them._
 
 ## Variables
 
 ### `WeakAuras.GetActiveConditions(aura_env.id,aura_env.cloneId)`
 
-Very similar to the "triggers" table mentioned above, but this function returns a table containing booleans for each Condition your Aura contains. 
+Very similar to the "triggers" table mentioned above, but this function returns a table containing booleans for each Condition your Aura contains.
 
 For example,
 ```LUA
 local conditions = WeakAuras.GetActiveConditions(aura_env.id,aura_env.cloneId)
 if conditions[2] and not conditions[3] then
+  print("Only the second of these two conditions is active.")
+end
 ```
-This would run the following code if the second Condition on the Aura were active while the third was not. 
 
 ### `WeakAuras.CurrentEncounter`
 `WeakAuras.CurrentEncounter` is a table that holds some encounter information for a fight. You can access the information via the following internal variables:
@@ -94,12 +98,12 @@ This would run the following code if the second Condition on the Aura were activ
 ### `WeakAuras.ScanEvents()`
 `WeakAuras.ScanEvents` is a built-in function that is used by Weak Auras to pass in actual game events to the Add-on. Players can use this function to create custom events for their own needs which can be used to send events to either trigger or pass information to the aura itself or another aura.
 
-The format for `WeakAuras.ScanEvents` is as follows: 
+The format for `WeakAuras.ScanEvents` is as follows:
 ```Lua
 WeakAuras.ScanEvents("CUSTOM_EVENT_NAME", argument1, argument2, ...)
 ```
 
-Once this function is executed it will trigger an event you can capture using the event name you specified the same way you would use any normal WoW event. See [Event](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Triggers#event) for more information on how to use them.
+Once this function is executed it will trigger an event you can capture using the event name you specified the same way you would use any normal WoW event. See [Event](https://github.com/NoM0Re/WeakAuras-MoP/wiki/Custom-Triggers#event) for more information on how to use them.
 
 ##### Example
 https://wago.io/4ypVLlCqb uses `ScanEvents` to pass information between two auras. Also uses `aura_env`.
@@ -114,27 +118,24 @@ else
 end
 ```
 
-### `WeakAuras.GetNumSetItemsEquipped(setID)`
-If given a valid [setID](https://www.wowhead.com/item-sets) then it will return the number of items from that set that are currently equipped. 
-
 ### `WeakAuras.GetAuraTooltipInfo()`
-`WeakAuras.GetAuraTooltipInfo()` is a function within WeakAuras that parses an aura's (buff/debuff) tooltip to fetch information that can otherwise be difficult to acquire. 
+`WeakAuras.GetAuraTooltipInfo()` is a function within WeakAuras that parses an aura's (buff/debuff) tooltip to fetch information that can otherwise be difficult to acquire.
 
-`tooltipText, debuffType, tooltipSize = WeakAuras.GetAuraTooltipInfo(unit, index, filter)`
+`local tooltipText, debuffType, firstNumber, secondNumber = WeakAuras.GetAuraTooltipInfo(unit, index, filter)`
 #### Arguments
-* unit - A valid [UnitID](https://warcraft.wiki.gg/wiki/UnitId) (e.g. "target", "focus", "raid5")    
-* index - The index of the specific aura    
-* filter - CANCELABLE, HARMFUL, HELPFUL, NOT_CANCELABLE, PLAYER, RAID. Multiple filters can be used separated with a "|"    
+* unit - A valid [UnitID](https://warcraft.wiki.gg/wiki/UnitId) (e.g. "target", "focus", "raid5")
+* index - The index of the specific aura
+* filter - CANCELABLE, HARMFUL, HELPFUL, NOT_CANCELABLE, PLAYER, RAID. Multiple filters can be used separated with a "|"
 
 #### Returns
-* tooltipText - All the text in the main area of the tooltip.    
-* debuffType - Curse, Disease, Magic, Poison if applicable.    
-* tooltipSize - In most cases this will be the most useful value. The function strips out other text and returns the main number value on the tooltip. 
+* `tooltipText` contains the text read from the aura tooltip.
+* `debuffType` returns `"none"` in this port. Use the fifth return value of `UnitDebuff` for the dispel type.
+* The remaining values are numbers parsed in the order they appear in the text. Check for `nil` before using them in calculations.
 
 ### Custom Glows
-Custom glow functions are contained within a library. 
+Custom glow functions are contained within a library.
 
-To access the library use:    
+To access the library use:
 `local LCG = LibStub("LibCustomGlow-1.0")`
 #### Pixel Glow
 ```
@@ -171,13 +172,13 @@ LCG.AutoCastGlow_Start(frame[, color[, numberOfParticleGroups[, speed[, scale[, 
 To stop the glow use `LCG.AutoCastGlow_Stop(frame[, key])` (key optional)
 
 #### Action Button Glow
-This glow looks like the default glow    
+This glow looks like the default glow
 ```
 LCG.ButtonGlow_Start(frame[, color[, speed]]])
-```    
+```
 ##### Arguments
 * `frame` - **UI element** - Target frame to set glowing.
 * `color` - **table** - `{red,green,blue,alpha}`, Color and opacity of lines, from 0 to 1. Default value is `{0.95, 0.95, 0.32, 1}`.
 * `speed` - **number** - Speed of the animation, set to negative to inverse direction of rotation. Default value is **0.125**.
-   
+
 To stop glow the use `LCG.ButtonGlow_Stop(frame)`
